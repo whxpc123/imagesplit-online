@@ -1,0 +1,61 @@
+/* Shared navigation and one responsive action region for both workbenches. */
+:root{--download-dock-height:0px}
+body{padding-bottom:var(--download-dock-height)}
+html{scroll-padding-bottom:calc(var(--download-dock-height) + 16px)}
+/* Keep the native language menu above the fixed download actions. */
+.header>.language-picker{z-index:30}
+.header .language-menu{max-height:min(640px,max(0px,calc(100dvh - var(--download-dock-height) - 88px)))}
+.workbench-jumps{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.workbench-jumps a{display:inline-flex;align-items:center;min-height:44px;padding:7px 14px;border:1px solid var(--line);border-radius:8px;background:var(--paper);font-size:12px;font-weight:650;text-decoration:none}
+.workbench-jumps a:hover{background:var(--soft);border-color:var(--teal)}
+#cut-preview,#settings,#results,#print-preview,#print-controls{scroll-margin-top:16px;scroll-margin-bottom:calc(var(--download-dock-height) + 16px)}
+#cut-preview:focus-visible,#settings:focus-visible,#results:focus-visible,#print-preview:focus-visible,#print-controls:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.download-dock{min-width:0}
+.dock-summary{flex-basis:100%;min-width:0;margin:0;color:var(--ink);font-size:14px;font-weight:700;line-height:1.5;overflow-wrap:anywhere}
+.dock-summary:empty{display:none}
+.dock-summary>span{display:block}
+.dock-summary>span+span{color:var(--muted);font-size:12px;font-weight:500}
+.download-dock .status{min-width:0;flex-basis:100%;margin:0;font-size:11px;line-height:1.55;overflow-wrap:anywhere}
+.download-dock .status:empty{display:none}
+.download-dock .export-progress{min-width:0;margin:0;gap:8px;align-items:center}
+.download-dock progress{min-width:0;max-width:100%;flex:1}
+.print-context{margin:14px 0 0;font-size:12px;line-height:1.8;color:var(--muted);overflow-wrap:anywhere}
+.print-context a{font-weight:650}
+@media(max-width:700px){
+  .workbench-jumps{gap:6px;margin-bottom:12px}
+  .workbench-jumps a{flex:1;justify-content:center;padding:7px 10px;font-size:12px}
+  .download-dock[data-active=true]{position:fixed;inset:auto 0 0;z-index:18;display:flex;flex-wrap:wrap;align-items:center;gap:7px 10px;width:100%;max-width:none;margin:0;padding:10px max(12px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));border:0;border-top:1px solid #bdd1d5;border-radius:0;background:var(--paper);box-shadow:0 -4px 18px #24324714}
+  .download-dock[data-active=true]>button{flex:1 1 0;min-width:0;min-height:44px;white-space:normal;overflow-wrap:anywhere}
+  .download-dock[data-active=true]>.dock-summary{width:100%;font-size:13px}
+  .download-dock[data-active=true]>.export-progress{display:flex;flex-basis:100%}
+  .download-dock[data-active=true]>.hint{flex-basis:100%;margin:0;font-size:11px}
+  .download-dock[data-active=true]>.status{font-size:11px}
+  .header:has(.language-picker){height:auto;min-height:100px;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px;row-gap:0;padding:8px 12px 0}
+  .header:has(.language-picker)>.brand{grid-column:1;grid-row:1}
+  .header:has(.language-picker)>.language-picker{grid-column:2;grid-row:1;justify-self:end;margin:0}
+  .header:has(.language-picker)>nav{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));min-width:0;margin:0;overflow:visible;gap:0}
+  .header .language-name,.header .language-globe{display:inline}
+  .header .language-short{display:none}
+  .header .language-toggle{min-width:48px;gap:6px;padding:8px;font-size:12px}
+  .header:has(.language-picker)>nav>a{min-width:0;min-height:44px;justify-content:center;padding:7px 3px;font-size:12px;line-height:1.35;text-align:center;overflow-wrap:anywhere}
+}
+@media(max-width:360px){
+  .header .language-name{display:none}
+  .header .language-short{display:inline}
+  main .workbench-jumps a{min-width:0;padding-inline:3px;overflow-wrap:anywhere;text-align:center}
+  .tool-heading h1{font-size:23px}
+}
+/* Opus mobile UI: preserve the same workflow navigation across split and print. */
+.split-workspace button:not(.ruler):not(.crop-handle),.print-workspace button,main:has(.split-workspace,.print-workspace) .workbench-jumps a{touch-action:manipulation}
+.split-workspace button:not(.ruler):not(.crop-handle):active:not(:disabled),.print-workspace button:active:not(:disabled),main:has(.split-workspace,.print-workspace) .workbench-jumps a:active{transform:translateY(1px)}
+#cut-preview,#settings,#results,#print-preview,#print-controls{scroll-margin-top:72px}
+@media(max-width:700px){
+  main:has(.split-workspace,.print-workspace) .workbench-jumps{position:sticky;top:0;z-index:12;margin:0 -12px 12px;padding:6px 12px;background:var(--mist);border-bottom:1px solid var(--line)}
+  main:has(.split-workspace,.print-workspace) .workbench-jumps a{min-height:44px;font-size:13px}
+  .split-workspace .hint,.print-workspace .hint,.split-workspace .status,.print-workspace .status{font-size:12px}
+  .split-workspace .presets button,.split-workspace .button-pair button{min-height:44px;font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){
+  .split-workspace button:not(.ruler):not(.crop-handle):active,.print-workspace button:active,main:has(.split-workspace,.print-workspace) .workbench-jumps a:active{transform:none}
+  .split-workspace *,.print-workspace *{transition:none!important}
+}

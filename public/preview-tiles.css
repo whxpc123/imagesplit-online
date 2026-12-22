@@ -1,0 +1,50 @@
+.source-workspace:not(.has-image) .preview-download-hint{display:none}
+.split-workspace #cut-lines{z-index:2}
+.split-workspace #cut-lines .cut-cell{appearance:none;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;line-height:1;pointer-events:auto;cursor:pointer;color:var(--ink)}
+.split-workspace #cut-lines .cut-cell:hover,.split-workspace #cut-lines .cut-cell:focus-visible{background:#ffffff18;box-shadow:inset 0 0 0 2px var(--teal)}
+.split-workspace #cut-lines .cut-cell:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.split-workspace .cut-download{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--teal);color:white;font:650 24px/1 sans-serif;box-shadow:0 2px 9px #24324730;opacity:0;pointer-events:none}
+.split-workspace .cut-cell:hover .cut-download,.split-workspace .cut-cell:focus-visible .cut-download{opacity:1}
+@media(hover:none){.split-workspace .cut-download{top:7px;left:auto;right:7px;transform:none;width:24px;height:24px;font-size:18px;opacity:1}}
+
+/* Shared boundaries are drawn once in screen pixels, independently of export pixels. */
+.split-workspace :is(#preview,.line-color-choice){--cut-color:#1d2939;--cut-contrast:#fff}
+.split-workspace :is(#preview,.line-color-choice)[data-line-color=black]{--cut-color:#1d2939;--cut-contrast:#1d2939}
+.split-workspace :is(#preview,.line-color-choice)[data-line-color=white]{--cut-color:#fff;--cut-contrast:#fff}
+.split-workspace :is(#preview,.line-color-choice)[data-line-color=teal]{--cut-color:#008b95;--cut-contrast:#008b95}
+.split-workspace :is(#preview,.line-color-choice)[data-line-color=yellow]{--cut-color:#ffc400;--cut-contrast:#ffc400}
+.split-workspace .preview-guides{position:absolute;inset:0;z-index:1;pointer-events:none}
+.split-workspace .preview-guides:after{content:"";position:absolute;inset:0;border:1px solid var(--cut-color);box-shadow:inset 0 0 0 1px var(--cut-contrast);pointer-events:none}
+.split-workspace .guide-line{position:absolute;pointer-events:none}
+.split-workspace .guide-vertical{top:0;bottom:0;width:2px;transform:translateX(-50%);background:linear-gradient(to right,var(--cut-color) 0 50%,var(--cut-contrast) 50% 100%)}
+.split-workspace .guide-horizontal{left:0;right:0;height:2px;transform:translateY(-50%);background:linear-gradient(to bottom,var(--cut-color) 0 50%,var(--cut-contrast) 50% 100%)}
+.split-workspace .preview-guides[data-mode=ruler] .guide-line{display:none}
+.split-workspace .ruler:before{box-shadow:none}
+.split-workspace .ruler-x:before{background:linear-gradient(to right,var(--cut-color) 0 50%,var(--cut-contrast) 50% 100%)}
+.split-workspace .ruler-y:before{background:linear-gradient(to bottom,var(--cut-color) 0 50%,var(--cut-contrast) 50% 100%)}
+.split-workspace .cut-cell b{background:#fff;border:1px solid #24324730}
+.split-workspace #cut-lines .cut-cell:active{background:#ffffff18;box-shadow:inset 0 0 0 2px var(--teal)}
+
+/* Native radios keep arrow-key navigation and a visible checked state. */
+.split-workspace .line-colors{display:flex;align-items:center;flex-wrap:wrap;gap:4px;min-width:0;padding:0;margin:0 0 0 8px;border:0}
+.split-workspace .line-colors .line-color-label{width:auto;margin:0 5px 0 0;color:var(--muted);font-size:12px;white-space:nowrap}
+.split-workspace .line-colors .line-color-choice{position:relative;display:grid;place-items:center;width:44px;height:44px;margin:0;padding:0;border:1px solid transparent;border-radius:8px;cursor:pointer}
+.split-workspace .line-color-choice input{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;padding:0;opacity:0;cursor:pointer}
+.split-workspace .line-color-swatch{width:22px;height:22px;border:1px solid #94a3b8;border-radius:50%;background:linear-gradient(135deg,var(--cut-color) 0 50%,var(--cut-contrast) 50% 100%);pointer-events:none}
+.split-workspace .line-color-check{position:absolute;top:1px;right:1px;border-radius:50%;background:#fff;color:var(--ink);opacity:0;pointer-events:none}
+.split-workspace .line-color-choice:has(input:checked){background:var(--soft);border-color:var(--teal)}
+.split-workspace .line-color-choice input:checked~.line-color-check{opacity:1}
+.split-workspace .line-color-choice:hover{background:#f1f7f7}
+.split-workspace .line-color-choice:has(input:focus-visible){outline:2px solid var(--teal);outline-offset:2px}
+@media(max-width:520px){.split-workspace .line-colors{flex-basis:100%;margin-left:0}.split-workspace .line-colors .line-color-label{flex-basis:100%;margin:2px 0}}
+
+/* Shape interiors handle hits; outlines and labels never steal pointer events. */
+.split-workspace .shape-overlay{position:absolute;inset:0;display:block;width:100%;height:100%;overflow:visible;pointer-events:none}
+.split-workspace .shape-hit{fill:transparent;stroke:transparent;pointer-events:fill;cursor:pointer;vector-effect:non-scaling-stroke}
+.split-workspace .shape-hit:hover,.split-workspace .shape-hit:focus-visible{fill:#ffffff24;stroke:var(--teal);stroke-width:2;outline:none}
+.split-workspace .shape-hit:focus-visible{fill:#087e8526;stroke:var(--gold);stroke-width:6}
+.split-workspace .shape-guide-contrast,.split-workspace .shape-guide-color{fill:none;pointer-events:none;vector-effect:non-scaling-stroke}
+.split-workspace .shape-guide-contrast{stroke:var(--cut-contrast,#fff);stroke-width:3}
+.split-workspace .shape-guide-color{stroke:var(--cut-color,#1d2939);stroke-width:1}
+.split-workspace .shape-label{fill:#1d2939;stroke:#fff;stroke-width:3;paint-order:stroke fill;font-family:"SFMono-Regular",Consolas,monospace;font-weight:650;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.split-workspace .tile canvas,.split-workspace #preview:has(.shape-overlay) #preview-canvas{background-color:#fff;background-image:conic-gradient(#dbe2e8 25%,transparent 0 50%,#dbe2e8 0 75%,transparent 0);background-size:12px 12px}

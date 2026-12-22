@@ -1,0 +1,20 @@
+/* A recognizable language control, with full native names in its list. */
+.language-toggle{gap:9px;padding:9px 12px;border-color:#a7c9cf;color:var(--teal);background:white;font-size:14px;border-radius:9px}
+.language-toggle:hover,.language-picker[open] .language-toggle{border-color:var(--teal);background:#f5fbfa}
+.language-short{display:none}
+.header .language-menu{min-width:224px;max-width:calc(100vw - 24px);max-height:min(640px,calc(100dvh - 88px));overflow-y:auto;gap:4px;padding:8px;border-radius:14px;box-shadow:0 12px 32px #24324724}
+.header .language-menu a{justify-content:space-between;gap:24px;min-height:48px;padding:11px 14px;font-size:15px;border-radius:9px}
+.lang-check{width:19px;height:19px;flex-shrink:0}
+@media(max-width:520px){
+  /* Native names and long translated tool labels stay visible on narrow phones. */
+  .header:has(.language-picker){display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px;row-gap:0;height:auto;min-height:92px;padding:8px 12px 0}
+  .header>.language-picker{grid-column:2;grid-row:1;justify-self:end}
+  .header:has(.language-picker)>nav{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));justify-self:stretch;margin:4px -12px 0;gap:0}
+  .header:has(.language-picker)>nav a{justify-content:center;text-align:center;min-height:44px;padding:7px 12px;font-size:12px;line-height:1.35}
+  .language-toggle{gap:4px;padding:8px 4px;font-size:11px}
+  .language-name{display:none}
+  .language-short{display:inline}
+  .header .language-menu{min-width:208px}
+}
+/* A third tool link must remain reachable in every localized mobile header. */
+@media(max-width:700px){.header{height:auto;min-height:64px;flex-wrap:wrap;gap:8px;padding-top:10px}.header>.brand{flex:1}.header>.language-picker{order:2;margin-left:auto}.header>nav{order:3;flex-basis:100%;min-width:0;min-height:44px;overflow-x:auto;gap:0;margin:0}.header>nav>a{flex:1;justify-content:center;padding:8px 10px}}

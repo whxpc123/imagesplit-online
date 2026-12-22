@@ -1,0 +1,89 @@
+/* The print workflow uses the existing site palette and leaves splitter styles intact. */
+.workspace.print-workspace{display:grid;grid-template-columns:minmax(0,1fr) 310px;grid-template-areas:"preview settings";gap:22px;align-items:start;overflow:visible;background:none;border:0;box-shadow:none}
+.print-preview-panel{padding:24px;min-width:0;border:1px solid var(--line);border-radius:18px;background:#fff;overflow:hidden}
+.print-preview-panel .preview-heading{margin-bottom:20px}.print-preview-panel h2{font-size:18px}
+.print-controls.settings-panel{padding:24px;border:1px solid var(--line);border-radius:18px;background:#fff;position:sticky;top:20px;display:block}
+.print-controls label:not(.print-checkbox){display:block;margin:18px 0 7px;font-size:13px;font-weight:650}
+.print-controls input[type=number],.print-controls select{width:100%;min-height:46px;font-size:16px;background:#fff}
+.print-controls .print-checkbox{display:flex;align-items:center;gap:9px;min-height:44px;margin-top:8px;font-size:13px;cursor:pointer}
+.print-controls input[type=checkbox]{width:18px;height:18px;accent-color:var(--teal)}
+.print-empty{min-height:400px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:17px;text-align:center;padding:32px;border:2px dashed #c7d4df;border-radius:14px;background:#fafcfe}
+.print-empty::before{content:'↑';display:grid;place-items:center;width:66px;height:66px;font-size:38px;color:var(--teal);border-radius:50%;background:var(--mist)}
+.print-empty h2{font-size:26px;margin:0}.print-empty .primary{min-width:230px;min-height:58px;font-size:18px}.print-empty p{margin:0;color:var(--muted)}
+.print-empty small{color:var(--muted)}.print-empty .hint{font-size:12px}
+.print-drop.dragover{outline:3px solid var(--teal);outline-offset:6px;border-radius:12px}
+.print-action-bar[data-active=true]{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;align-items:center;margin-bottom:22px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.print-action-bar button{min-height:48px}.print-action-bar .primary{font-size:16px}
+.print-action-bar .dock-summary{flex:1 1 190px;min-width:0;display:flex;flex-direction:column;gap:4px;line-height:1.5;overflow-wrap:anywhere}
+.print-action-bar .dock-summary strong{font-size:16px}.print-action-bar .dock-summary span{font-size:12px;color:var(--muted)}
+.print-action-bar .status{flex-basis:100%;margin:0}
+.print-action-bar[data-active=false] .dock-summary{display:none}
+.print-download-guide{flex-basis:100%;margin:0;font-size:12px;line-height:1.5}
+.print-download-guide strong{color:var(--ink)}
+.print-action-bar[data-active=false] .print-download-guide{display:none}
+.print-preview-panel .print-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.print-preview-panel .print-toolbar #print-replace{min-height:44px;max-width:100%;border:1px solid #aec4cc;border-radius:7px;padding:8px 14px;background:white;color:var(--teal);font-size:13px;font-weight:600;white-space:normal;overflow-wrap:anywhere}
+.print-source-details{padding:10px 0;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted)}
+.print-source-details summary,.print-details summary{min-height:44px;cursor:pointer;line-height:1.6}
+.print-source-details summary{padding:12px 0}
+.print-source-details .print-summary{font-size:12px;font-weight:400;margin:6px 0;overflow-wrap:anywhere}
+.print-details{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.print-details summary{padding:6px 0;font-size:14px;font-weight:650}
+.print-details summary small{display:block;margin-top:5px;font-size:12px;font-weight:400;color:var(--muted);overflow-wrap:anywhere}
+.print-controls .hint{font-size:12px}
+#print-pages-field,#print-length-field{min-width:0}
+.print-overview-hint{margin:0 0 10px}
+#print-preview,#print-controls{scroll-margin-top:18px}
+.print-action-bar button:not(.primary):not(.text-button),.print-viewbar button,.print-pagination button{border:1px solid #aec4cc;border-radius:7px;padding:10px 14px;background:white;color:var(--teal);min-height:44px;font-weight:600}
+.print-viewbar button:hover,.print-pagination button:hover:not(:disabled){background:var(--soft)}
+#print-image-info{overflow-wrap:anywhere;color:var(--muted);font-size:12px} .print-summary{font-size:15px;font-weight:650;line-height:1.7}
+.print-viewbar{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 12px}.print-viewbar button[aria-pressed=true]{border-color:var(--teal);background:var(--soft);color:var(--teal)}
+.print-stage{background:#edf1f5;border:1px solid var(--line);border-radius:12px;overflow:auto;padding:22px;max-height:min(70vh,740px);min-height:180px;overscroll-behavior:auto}
+.print-overview{display:grid;grid-template-columns:repeat(var(--print-columns,2),minmax(100px,1fr));gap:14px;min-width:calc(var(--print-columns,2)*114px - 14px);align-items:start}
+.print-sheet{min-width:0;padding:7px;background:transparent;border:1px solid transparent;border-radius:8px;display:block;cursor:zoom-in}
+.print-sheet:hover,.print-sheet[aria-pressed=true]{border-color:var(--teal);background:#e0ebed}.print-sheet canvas{width:100%;height:auto;display:block;box-shadow:0 3px 10px #24324722;background:#fff}
+.print-sheet span{display:block;text-align:center;font-size:11px;color:#45566b;padding-top:8px;font-variant-numeric:tabular-nums}
+.print-detail canvas{display:block;width:auto;height:auto;max-width:100%;max-height:640px;margin:auto;background:white;box-shadow:0 3px 12px #24324722}
+.print-pagination{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:14px}.print-pagination span{min-width:80px;text-align:center;font-variant-numeric:tabular-nums}
+.print-legend{font-size:12px}.print-steps{margin:30px 0}.print-steps ol{line-height:1.8}.print-steps h2{font-size:20px}
+.print-example-figure{display:block;width:min(100%,340px);height:auto;margin:12px 0}
+/* Keep the loaded desktop preview close to its actions. */
+@media(min-width:701px){
+  .print-preview-panel{padding-top:16px}
+  .print-preview-panel .preview-heading{margin-bottom:8px}
+  .print-action-bar[data-active=true]{gap:6px 10px;margin-bottom:8px;padding-bottom:10px}
+  .print-action-bar[data-active=true]>.status{flex:1 1 280px}
+  #print-loaded{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+  #print-loaded>.print-source-details{padding:0;border:0;min-width:0}
+  #print-loaded>.print-source-details[open]{flex-basis:100%}
+  #print-quality{flex:1 1 240px;margin:0}
+  #print-marks-note:empty{display:none}
+  #print-loaded>.print-viewbar,#print-loaded>.print-overview-hint,#print-loaded>.print-stage,#print-loaded>.print-pagination,#print-loaded>.print-legend,#print-marks-note{flex-basis:100%;min-width:0;margin:0}
+}
+@media(max-width:900px){.workspace.print-workspace{grid-template-columns:minmax(0,1fr) 270px;gap:14px}.print-preview-panel,.print-controls.settings-panel{padding:18px}.print-stage{padding:12px}}
+/* Adopt the same compact upload and action rhythm as the other workbenches.
+   The form stays in source order; the assembly overview keeps its true columns. */
+@media(max-width:700px){
+  .workspace.print-workspace{grid-template-columns:1fr;grid-template-areas:"preview" "settings"}
+  .print-controls.settings-panel{position:static;display:block}
+  .print-preview-panel{padding:16px}
+  .print-empty{min-height:280px;gap:12px;padding:18px 12px}
+  .print-empty::before{width:52px;height:52px;font-size:30px}
+  .print-empty h2{font-size:21px;line-height:1.3;overflow-wrap:anywhere}
+  .print-empty .primary{min-width:0;width:100%;max-width:280px;min-height:52px;font-size:17px}
+  .print-empty .text-button{min-height:44px;font-size:13px}
+  .print-controls label:not(.print-checkbox){margin:14px 0 6px}
+  .print-action-bar{justify-content:stretch!important}
+  .print-action-bar[data-active=true]{gap:6px 8px;padding-top:8px;padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+  .print-action-bar .dock-summary{flex-basis:100%}
+  .print-action-bar .dock-summary strong{font-size:14px}
+  .print-action-bar button{flex:1;font-size:13px}
+  .print-stage{max-height:62vh;max-height:clamp(180px,calc(100dvh - var(--download-dock-height,0px) - 220px),580px);padding:10px}
+  .print-viewbar button{flex:1 1 0;min-width:0;font-size:13px;line-height:1.4;white-space:normal;overflow-wrap:anywhere}
+  .print-pagination{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:7px}
+  .print-pagination span{min-width:0;font-size:12px}
+  .print-pagination button{min-width:0;padding:10px;font-size:12px;line-height:1.4;white-space:normal;overflow-wrap:anywhere}
+  .print-summary{font-size:14px}
+  .print-detail canvas{max-height:none;width:100%}
+  .print-controls{scroll-margin-top:18px}
+}

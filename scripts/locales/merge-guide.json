@@ -1,0 +1,90 @@
+{
+  "en": {
+    "layoutTitle": "Choose a layout",
+    "verticalUse": "Match widths and stack screenshots from top to bottom to share a long conversation.",
+    "horizontalUse": "Match heights and place photos side by side for a before-and-after comparison.",
+    "gridUse": "Arrange photos in rows and columns for a contact sheet or a nine-photo grid.",
+    "customUse": "Move horizontal and vertical guides to give one photo more room than the others.",
+    "exportNote": "Download without signing up. ImageSplit adds no watermark."
+  },
+  "zh-CN": {
+    "layoutTitle": "选择拼接方式",
+    "verticalUse": "把多张截图调成相同宽度，从上往下拼成一张长图，适合分享聊天记录。",
+    "horizontalUse": "把两张照片调成相同高度，左右并排查看前后变化。",
+    "gridUse": "把照片按行列排好，适合制作九宫格或照片索引。",
+    "customUse": "拖动横竖参考线，给主图留一个大格，其余格子放细节图。",
+    "exportNote": "下载无需注册，ImageSplit 不会给图片添加水印。"
+  },
+  "zh-TW": {
+    "layoutTitle": "選擇拼接方式",
+    "verticalUse": "將多張截圖調成相同寬度，由上往下拼成長圖，適合分享聊天紀錄。",
+    "horizontalUse": "將照片調成相同高度，左右並排比較前後差異。",
+    "gridUse": "將照片依列與欄排好，適合製作九宮格或相片索引。",
+    "customUse": "拖曳水平與垂直參考線，替主圖留一個大格，其他格子放細節照。",
+    "exportNote": "下載免註冊，ImageSplit 不會替圖片加上浮水印。"
+  },
+  "ja": {
+    "layoutTitle": "配置方法を選ぶ",
+    "verticalUse": "幅をそろえて上から順につなげます。何枚にも分かれたチャット画面を1枚の縦長画像にまとめられます。",
+    "horizontalUse": "写真の高さをそろえて横に並べ、ビフォーアフターを見比べられます。",
+    "gridUse": "写真を行と列に並べて、9枚組のコラージュや写真の一覧を作れます。",
+    "customUse": "縦横のガイドを動かすと、メインの写真に大きな枠を、細部の写真に小さな枠を割り当てられます。",
+    "exportNote": "登録せずにダウンロードできます。ImageSplit が画像に透かしを追加することはありません。"
+  },
+  "ko": {
+    "layoutTitle": "배치 방식 선택",
+    "verticalUse": "여러 스크린샷의 너비를 맞춰 위에서 아래로 이어 붙이면 긴 대화도 이미지 한 장에 담을 수 있습니다.",
+    "horizontalUse": "사진 높이를 맞추고 나란히 배치해 전후 변화를 비교할 수 있습니다.",
+    "gridUse": "사진을 행과 열로 정렬해 아홉 장짜리 콜라주나 사진 목록을 만듭니다.",
+    "customUse": "가로세로 안내선을 옮겨 대표 사진은 큰 칸에, 세부 사진은 작은 칸에 배치합니다.",
+    "exportNote": "가입 없이 다운로드할 수 있습니다. ImageSplit은 이미지에 워터마크를 추가하지 않습니다."
+  },
+  "es": {
+    "layoutTitle": "Elige la distribución",
+    "verticalUse": "Iguala el ancho de las capturas y únelas de arriba abajo para compartir una conversación larga.",
+    "horizontalUse": "Iguala la altura de las fotos y colócalas lado a lado para comparar el antes y el después.",
+    "gridUse": "Ordena las fotos en filas y columnas para crear una hoja de contactos o un mosaico de nueve imágenes.",
+    "customUse": "Mueve las guías horizontales y verticales para reservar más espacio a la foto principal.",
+    "exportNote": "Descarga sin registrarte. ImageSplit no añade marcas de agua."
+  },
+  "fr": {
+    "layoutTitle": "Choisissez la disposition",
+    "verticalUse": "Alignez les largeurs et assemblez les captures de haut en bas pour partager une longue conversation.",
+    "horizontalUse": "Alignez les hauteurs et placez les photos côte à côte pour comparer un avant et un après.",
+    "gridUse": "Disposez les photos en lignes et en colonnes pour créer une planche-contact ou une mosaïque de neuf images.",
+    "customUse": "Déplacez les repères horizontaux et verticaux pour donner plus de place à la photo principale.",
+    "exportNote": "Téléchargez sans inscription. ImageSplit n’ajoute aucun filigrane."
+  },
+  "de": {
+    "layoutTitle": "Die passende Anordnung wählen",
+    "verticalUse": "Bringe Screenshots auf dieselbe Breite und füge sie untereinander zu einem langen Chatverlauf zusammen.",
+    "horizontalUse": "Platziere zwei Fotos auf gleicher Höhe nebeneinander, etwa für einen Vorher-Nachher-Vergleich.",
+    "gridUse": "Ordne Fotos in Zeilen und Spalten an, etwa für einen Kontaktabzug oder eine Collage aus neun Bildern.",
+    "customUse": "Verschiebe die waagerechten und senkrechten Hilfslinien, um dem Hauptbild mehr Platz zu geben.",
+    "exportNote": "Der Download ist ohne Anmeldung möglich. ImageSplit fügt kein Wasserzeichen hinzu."
+  },
+  "pt": {
+    "layoutTitle": "Escolha a disposição",
+    "verticalUse": "Iguale a largura das capturas e junte-as de cima para baixo para compartilhar uma conversa longa.",
+    "horizontalUse": "Iguale a altura das fotos e coloque-as lado a lado para comparar o antes e o depois.",
+    "gridUse": "Organize as fotos em linhas e colunas para criar uma folha de contato ou um mosaico com nove imagens.",
+    "customUse": "Mova as guias horizontais e verticais para reservar mais espaço à foto principal.",
+    "exportNote": "Baixe sem cadastro. O ImageSplit não adiciona marca d’água."
+  },
+  "ru": {
+    "layoutTitle": "Выберите способ соединения",
+    "verticalUse": "Выровняйте скриншоты по ширине и соедините сверху вниз, чтобы поделиться длинной перепиской.",
+    "horizontalUse": "Выровняйте фотографии по высоте и разместите рядом, чтобы сравнить «до» и «после».",
+    "gridUse": "Расположите снимки по строкам и столбцам, чтобы получить обзорный лист или коллаж из девяти фотографий.",
+    "customUse": "Передвиньте горизонтальные и вертикальные направляющие, чтобы оставить больше места для главной фотографии.",
+    "exportNote": "Скачивайте без регистрации. ImageSplit не добавляет водяные знаки."
+  },
+  "th": {
+    "layoutTitle": "เลือกวิธีรวมภาพ",
+    "verticalUse": "ปรับภาพหน้าจอให้กว้างเท่ากันแล้วต่อจากบนลงล่าง เพื่อแชร์บทสนทนายาว ๆ ในภาพเดียว",
+    "horizontalUse": "ปรับความสูงให้เท่ากันแล้ววางภาพข้างกัน เหมาะกับการเปรียบเทียบภาพก่อนและหลัง",
+    "gridUse": "จัดภาพเป็นแถวและคอลัมน์เพื่อทำแผ่นรวมภาพตัวอย่างหรือภาพตารางเก้าช่อง",
+    "customUse": "เลื่อนเส้นไกด์แนวนอนและแนวตั้งเพื่อเว้นพื้นที่ให้ภาพหลักใหญ่กว่าภาพอื่น",
+    "exportNote": "ดาวน์โหลดได้โดยไม่ต้องสมัครสมาชิก และ ImageSplit จะไม่เพิ่มลายน้ำในภาพ"
+  }
+}

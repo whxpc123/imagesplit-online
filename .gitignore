@@ -1,0 +1,15 @@
+dist/
+node_modules/
+.wrangler/
+.DS_Store
+evidence/downloads/
+evidence/qa/fixtures/
+evidence/qa/downloads/
+
+# Local environment and generated QA reports
+.env
+.env.*
+!.env.example
+evidence/
+__pycache__/
+*.pyc

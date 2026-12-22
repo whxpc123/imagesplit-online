@@ -1,0 +1,46 @@
+/* Crop hit targets alone own touch dragging; the image keeps native scrolling. */
+.split-workspace #crop-overlay{position:absolute;inset:0;z-index:5;line-height:1;pointer-events:none;touch-action:pan-y;isolation:isolate}
+/* A full-image selection still needs room for each half-outside 44px target. */
+.split-workspace #preview-stage:has(#crop-overlay:not([hidden])){padding:32px 26px 26px}
+#crop-overlay .crop-mask{position:absolute;background:#11182792;pointer-events:none}
+#crop-overlay .crop-frame{position:absolute;border:1px solid #fff;box-shadow:0 0 0 1px #142330,inset 0 0 0 1px #142330;pointer-events:auto;touch-action:pan-y;cursor:move;outline-offset:3px}
+#crop-overlay .crop-frame:focus-visible{outline:3px solid var(--gold,#f2b84b)}
+/* ID scoping overrides the shared workspace button gestures and active offset. */
+.split-workspace #crop-overlay .crop-handle{position:absolute;width:44px;height:44px;min-width:44px;min-height:44px;margin:0;padding:0;border:0;border-radius:0;appearance:none;background:transparent;box-shadow:none;color:#fff;line-height:1;transform:translate(-50%,-50%);transition:none;pointer-events:auto;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.split-workspace #crop-overlay .crop-touch-handle{touch-action:none}
+.split-workspace #crop-overlay .crop-handle:active:not(:disabled),.split-workspace #crop-overlay .crop-handle:active{transform:translate(-50%,-50%);background:transparent}
+.split-workspace #crop-overlay .crop-handle:focus-visible{outline:3px solid var(--gold,#f2b84b);outline-offset:-3px;border-radius:8px}
+#crop-overlay .crop-handle:before{content:"";position:absolute;width:10px;height:10px;left:17px;top:17px;border:1px solid #142330;background:#fff;box-shadow:0 0 0 1px #fff}
+#crop-overlay .crop-handle:hover:before,#crop-overlay .crop-handle:focus-visible:before{background:var(--gold,#f2b84b)}
+#crop-overlay .crop-handle-move{left:50%;top:50%;cursor:move}
+#crop-overlay .crop-handle-move:before{width:30px;height:30px;left:7px;top:7px;background:#142330b8;border:1px solid #fff;border-radius:50%;box-shadow:0 1px 5px #14233050}
+#crop-overlay .crop-move-icon{position:relative;z-index:1;display:grid;place-items:center;width:44px;height:44px;font:27px/1 sans-serif;pointer-events:none;text-shadow:0 1px 2px #142330}
+#crop-overlay .crop-handle-nw{left:0;top:0;cursor:nwse-resize}
+#crop-overlay .crop-handle-n{left:50%;top:0;cursor:ns-resize}
+#crop-overlay .crop-handle-ne{left:100%;top:0;cursor:nesw-resize}
+#crop-overlay .crop-handle-e{left:100%;top:50%;cursor:ew-resize}
+#crop-overlay .crop-handle-se{left:100%;top:100%;cursor:nwse-resize}
+#crop-overlay .crop-handle-s{left:50%;top:100%;cursor:ns-resize}
+#crop-overlay .crop-handle-sw{left:0;top:100%;cursor:nesw-resize}
+#crop-overlay .crop-handle-w{left:0;top:50%;cursor:ew-resize}
+#crop-overlay.is-crop-dragging .crop-frame{cursor:grabbing}
+
+.split-workspace #crop-mode-label{width:auto;margin:0 4px 0 0;color:var(--teal);font-size:14px;font-weight:700;line-height:1.4}
+
+/* Native details and fields stay usable at the same 44px minimum as handles. */
+.split-workspace #crop-controls{min-width:0}
+.split-workspace #crop-controls select,.split-workspace #crop-controls input{min-height:44px}
+.split-workspace #crop-controls details{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+.split-workspace #crop-controls summary{min-height:44px;display:list-item;padding:10px 0;cursor:pointer;font-size:12px}
+.split-workspace #crop-controls .crop-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}
+.split-workspace #crop-controls .crop-fields label{margin-top:8px}
+.split-workspace #crop-controls .button-pair{flex-wrap:wrap}
+.split-workspace #crop-controls .button-pair button{min-height:44px}
+.split-workspace #crop-apply{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin-top:10px;padding:10px 14px;border:1px solid var(--teal);border-radius:8px;background:var(--soft);color:var(--teal);font-size:14px;font-weight:650;line-height:1.5;text-align:center;white-space:normal;overflow-wrap:anywhere;cursor:pointer}
+.split-workspace #crop-apply:hover:not(:disabled){background:#d4eeeb}
+.split-workspace #crop-apply:disabled{opacity:.55;cursor:default}
+.split-workspace #crop-summary{display:block;float:none;margin-top:12px;color:var(--muted);font-size:12px;line-height:1.6;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.split-workspace #applied-crop{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;margin-bottom:14px;background:var(--soft);border:1px solid #b5dcd7;border-radius:8px;font-size:12px;line-height:1.5}
+.split-workspace #crop-restore{min-height:44px;flex-shrink:0}
+@media(pointer:coarse){#crop-overlay .crop-handle-n,#crop-overlay .crop-handle-e,#crop-overlay .crop-handle-s,#crop-overlay .crop-handle-w{display:none}}
+@media(max-width:520px){.split-workspace #crop-controls{width:100%}.split-workspace #applied-crop{align-items:flex-start;font-size:11px}.split-workspace #crop-summary{font-size:11px}}

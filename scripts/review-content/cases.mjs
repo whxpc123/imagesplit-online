@@ -1,0 +1,107 @@
+// Production v1, Chrome. See capture.py for inputs, exports and pixel checks.
+export const cases = [
+{
+  id:'nine', slug:'split-image-into-nine', tool:'split',
+  title:'How to split a photo into 9 equal pieces',
+  intro:'A 3 × 3 grid produces nine pieces. Whether those pieces are square depends on the shape of the original photo. Here is how to get either result.',
+  source:'lake', size:[742,496], alt:'Nine numbered tiles over a lake, with the cabin in the bottom row',
+  setting:'Grid · 3 rows × 3 columns', result:'9 PNGs · 600 × 400 px each', file:'ZIP · 3.43 MB',
+  steps:['Choose the lake photo. Select Grid and use the 3 × 3 preset. Look at the horizontal cut through the trees and check whether a line crosses anything you want to keep together.',
+  'For a continuous landscape, keep the original framing. For nine squares, use Crop image first, select 1:1 and move the box toward the cabin. A 1,200 px square yields nine 400 px squares. Apply the crop and return to Grid.',
+  'Set PNG as the output. Download the ZIP, extract it and sort by filename. Open the first and last files to check the upper left and lower right corners.'],
+  detail:'Reading the filenames', note:'The top row runs from 001 to 003. The centre tile is 005_r2_c2 and the lower right is 009_r3_c3. To replace just the centre of a printed display, click piece 05 in the preview. Leave the other eight files in place.',
+  snag:'Why does one column look a pixel wider?', fix:'1,801 pixels cannot be divided evenly by three. The columns will be 600, 600 and 601 px wide. If every slot in your template must match, crop one pixel from the width first. Check the height separately.',
+  related:'fixed'
+},
+{
+  id:'carousel', slug:'instagram-carousel-panorama', tool:'split',
+  title:'Split a panorama into Instagram carousel slides',
+  intro:'Three portrait slides can share one horizon. The tricky part is deciding which parts of the photo to lose when fitting the strip to a 4:5 frame.',
+  source:'lake', size:[742,310],alt:'Three adjoining 4:5 frames with a continuous ridge and the cabin roof across a seam',
+  setting:'Carousel · 3 slides · Portrait 4:5',result:'3 PNGs · 600 × 750 px each',file:'ZIP · 2.23 MB',
+  steps:['Choose Carousel and set the number of slides to 3. Start with Keep the whole image. In this example that gives three narrow 600 × 1,200 px panels.',
+  'Switch to Portrait 4:5. Compare the roof near the bottom of the right panel with the original. The centre crop removes 225 px above and 225 px below the strip. If the cabin matters more than the sky, crop a 1,800 × 750 strip lower down first.',
+  'Extract the ZIP and select 001, 002 and 003 in that order for one multi-image post. Keep the same framing on each slide. Check the ridge at both seams in the posting preview.'],
+  detail:'Planning a larger original',note:'Multiply the intended slide width by the slide count. For three 1,080 × 1,350 panels, start with 3,240 × 1,350 px. The sample has only 1,800 pixels across, so a 4:5 choice alone cannot yield 1,080 px per slide.',
+  snag:'Why does my horizon jump?',fix:'Place the downloaded files side by side before posting. If the ridge joins there, check for a second crop or zoom applied to one slide by the posting app. A swipe sequence reads left to right. A profile mosaic has a different ordering problem.',
+  related:'nine'
+},
+{
+  id:'fixed', slug:'fixed-size-image-tiles', tool:'split',
+  title:'Cut exact pixel tiles without losing the edges',
+  intro:'A 500 px tile size and a grid of equal pieces solve different problems. Compare the edge pieces before handing a folder of tiles to another program.',
+  source:'lake',size:[742,496],alt:'Four columns and three rows, with a narrow right strip and shallow bottom strip',
+  setting:'Fixed size · 500 × 500 px',result:'12 PNGs · 6 full squares',file:'ZIP · 3.42 MB',
+  steps:['Open Fixed size. Enter 500 for both tile width and height. Count four columns and three rows on the 1,800 × 1,200 photo.',
+  'Inspect the lower right preview. The first three columns consume 1,500 px and the first two rows consume 1,000 px. The corner has only 300 × 200 px left.',
+  'Download the ZIP and group the files by dimensions. Expect six 500 × 500 squares, two 300 × 500 strips, three 500 × 200 strips and one 300 × 200 corner.'],
+  detail:'Three ways to handle a strict importer',note:'If the importer accepts partial tiles, keep all twelve. For exactly six 500 px squares, use Crop image to keep a 1,500 × 1,000 region first. That discards nearly 31% of the photo area. If size is flexible, 300 × 300 divides both dimensions evenly and preserves the entire frame in 24 squares.',
+  snag:'Can I get six equal pieces and keep the photo?',fix:'Yes. Choose Grid with two rows and three columns. You will get six 600 × 600 squares. To check any new size, divide the source width and height independently by your tile size and round each result up before multiplying.',
+  related:'nine'
+},
+{
+  id:'lossless',slug:'split-png-without-losing-quality',tool:'split',
+  title:'Split a PNG and check the pixels for changes',
+  intro:'Small text makes a useful test for image quality. We split a browser screenshot, decoded the four downloads and compared them with the matching parts of the original.',
+  source:'screen',size:[330,541],alt:'A screenshot divided into four numbered rectangles across text and headings',
+  setting:'Grid · 2 × 2 · PNG',result:'4 PNGs · 195 × 320 px each',file:'ZIP · 103 KB',
+  steps:['Use a PNG screenshot at its original dimensions. Our example is 390 × 640 px. Select Grid, then 2 × 2. Keep the full image and avoid shape masks.',
+  'Choose PNG. Save the ZIP and extract all four pieces. Confirm that the first row is 640 ÷ 2 = 320 pixels high and the second column begins at x = 195.',
+  'View the pieces at 100% zoom. For an independent check, place them on a 390 × 640 canvas at (0,0), (195,0), (0,320) and (195,320). Use zero spacing. Compare the reconstructed layer with the source using a difference blend.'],
+  detail:'What the comparison showed',note:'The four decoded RGBA regions matched all 249,600 source pixels in this Chrome run. We compared pixel values, not file hashes. Compression, embedded profiles and metadata can change when the browser writes a new file. Other inputs and browsers may give different results.',
+  snag:'Why does a PNG made from a JPEG still look fuzzy?',fix:'PNG preserves the decoded image, including compression artifacts already present in it. Return to the original screenshot if possible. For small type, avoid sending pieces through a messaging app that automatically compresses photos.',
+  related:'screens'
+},
+{
+  id:'sheets',slug:'print-image-on-two-a4-pages',tool:'print',
+  title:'Print one photo across two A4 sheets',
+  intro:'A pair of portrait sheets can hold a wide photo. Work out the usable width first so the printed halves line up and the printer leaves room for trimming.',
+  source:'lake',size:[774,559],alt:'A4 preview with two portrait sheets, dashed trim guides and page labels R1C1 and R1C2',
+  setting:'Portrait · 2 sheets across',result:'2 PDF pages · 375 × 250 mm image',file:'PDF · 400 KB · 122 DPI',
+  steps:['Choose Portrait, By number of sheets and Poster width. Enter 2. Set the margin to 10 mm and the overlap to 5 mm. Keep page labels on.',
+  'Read the overview before downloading. The example fits in one row. Zoom into the shared edge on both pages and find the same section of shoreline.',
+  'Open the downloaded PDF. Select A4 paper, actual size (100%), one PDF page per sheet and single-sided printing. Print the first sheet and measure the distance between the left and right image edges. Expect about 190 mm.'],
+  detail:'Where the missing 45 mm went',note:'Each 210 mm sheet loses 10 mm on each side, leaving 190 mm. Two sheets contribute 380 mm, with 5 mm repeated at the seam. At a 3:2 ratio the image is 375 × 250 mm. The usable height is 277 mm, so the white strip below the picture is expected.',
+  snag:'How do I avoid a doubled seam?',fix:'Lay R1C1 on the left. Trim the left white margin of R1C2 up to the image. Slide that sheet over the repeated band on R1C1 until the shoreline matches. Tape the backs. Trimming the duplicated strip off both sides would leave a gap.',
+  related:'poster'
+},
+{
+  id:'poster',slug:'make-a-60cm-poster',tool:'print',
+  title:'Make a 60 cm poster on a home printer',
+  intro:'A frame sets the final size. Set the width in centimetres first, then compare how many sheets you need and how the image will look up close.',
+  source:'lake',size:[774,571],alt:'Eight portrait paper outlines in two rows with part of the last column blank',
+  setting:'Portrait · 60 cm wide · 10 mm margin · 5 mm overlap',result:'8 PDF pages · 600 × 400 mm image',file:'PDF · 403 KB · 76 DPI',
+  steps:['Select By centimeters and Poster width. Enter 60, keeping portrait A4, 10 mm margins and 5 mm overlap. The 3:2 photo produces a height of 40 cm.',
+  'Read the resolution warning. With only 1,800 px across 60 cm, there are about 76 pixels per inch. Inspect one detailed page at actual print size before using all eight sheets. For 150 pixels per inch at that width, look for an original at least 3,544 px wide.',
+  'Lay the first row out in column order. Align repeated landmarks before joining. Assemble the second row separately, line up the long seam, then trim the outer blank paper to the picture.'],
+  detail:'Can rotating the paper save two sheets?',note:'Three portrait sheets across cover just 560 mm after margins and overlaps. A fourth is needed for the last 40 mm. Landscape A4 gives 277 mm of usable width and 190 mm of height. Three columns fit, but two rows cover only 375 mm. At 60 cm wide that layout would take nine pages.',
+  snag:'What if I can only print six sheets?',fix:'For this photo and these margins, reduce the width to 56 cm. Three portrait sheets span exactly 560 mm and two rows have room for the resulting 373.3 mm height. Keep the printer at 100% to preserve the size chosen in the tool.',
+  related:'sheets'
+},
+{
+  id:'screens',slug:'stitch-scrolling-screenshots',tool:'merge',
+  title:'Stitch scrolling screenshots without repeated text',
+  intro:'A repeated sentence at the join usually comes from overlapping captures. Identify one clean line break before joining the screenshots, especially when the site has a sticky header.',
+  source:'screens',size:[182,595],alt:'Two consecutive views of a mobile privacy page stacked into one continuous page',
+  setting:'Vertical stack · gap 0 px',result:'One PNG · 390 × 1,280 px',file:'PNG · 213 KB',
+  steps:['Capture two screens at the same zoom. For our test we used consecutive 390 × 640 regions of the ImageSplit privacy page. For manual captures, allow a few lines of overlap so you can identify the same sentence twice.',
+  'Use Crop image in the <a href="/">image splitter</a> to remove the repeated header and text from the top of the second screenshot. Save the crop as PNG. If the first screenshot ends halfway through a line, trim it back to the preceding line break too.',
+  'Open the merger and choose Vertical stack. Add the files in reading order. Set Gap to 0 under Image &amp; background. Use the width view to read across the seam before downloading PNG.'],
+  detail:'Check the height before sending',note:'Two already adjacent 640 px captures give 1,280 px. If 72 px repeat at the top of the second, removing them leaves 640 + 568 = 1,208 px at the same width. The merger places the images in sequence and does not detect overlapping text.',
+  snag:'Why is the type larger after the join?',fix:'One source may have different zoom or extra side margins. Align the text columns first and keep both source widths equal. If the screenshots contain names, notifications or private messages, crop them out before sharing the final file.',
+  related:'pair'
+},
+{
+  id:'pair',slug:'combine-two-photos-side-by-side',tool:'merge',
+  title:'Put two different photos side by side',
+  intro:'A square and a wide photo can share a straight top and bottom edge without losing either subject. Choose their common height and let the width follow.',
+  source:'pair',size:[742,248],alt:'A square mountain photo and a panoramic valley photo meeting at the same height',
+  setting:'Side by side · common height 300 px · gap 0',result:'One PNG · 900 × 300 px',file:'PNG · 612 KB',
+  steps:['Choose Side by side and add a 600 × 600 mountain photo followed by a 600 × 300 valley photo. Drag the mountain to the left if your file picker added it second.',
+  'Open Size &amp; layout. Set the common height to 300 px. The square scales down to 300 × 300 and the wide photo stays at 600 × 300.',
+  'Choose zero gap and save the merged image. Check the file dimensions before placing it in a banner. The join should fall one third of the way across.'],
+  detail:'Planning a banner with a gap',note:'Add the two width-to-height ratios, here 1 + 2 = 3. For a 912 px banner with a 12 px gutter, subtract 12 and divide by 3. The common height is still 300 px. Choose a solid background if the gap must stay white over a dark webpage.',
+  snag:'How do I make the two halves equal?',fix:'A 50/50 comparison requires matching aspect ratios or padding. Crop the wide photo to a square first if the centre is enough, or use a one-row grid with two cells and Contain whole image. The latter keeps both edges and can introduce space above and below.',
+  related:'screens'
+}
+];
