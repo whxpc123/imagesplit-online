@@ -2,7 +2,9 @@
 
 ImageSplit is a browser-based image splitter, image merger, and poster printing tool. Cut a photo into equal pieces, stitch screenshots into a long image, or turn one large image into a multi-page PDF for a home printer. Image processing runs on your device.
 
-**[Open the free ImageSplit web app](https://www.imagesplit.online/)** · [简体中文](https://www.imagesplit.online/zh/) · [Worked examples](https://www.imagesplit.online/guides/)
+**Official website** · [https://www.imagesplit.online/](https://www.imagesplit.online/)
+
+[简体中文](https://www.imagesplit.online/zh/) · [Worked examples](https://www.imagesplit.online/guides/)
 
 ![ImageSplit workbench with an image preview and cut settings](public/social/split-preview.jpg)
 
